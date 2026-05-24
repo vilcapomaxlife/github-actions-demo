@@ -1,4 +1,4 @@
-name: Demo CI Pipeline
+name: Demo CD Pipeline
 
 on:
   push:
@@ -7,16 +7,17 @@ on:
 
 jobs:
 
-  build:
-    runs-on: ubuntu-latest
+  deploy:
+
+    runs-on: self-hosted
 
     steps:
 
-      - name: Checkout repo
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Mostrar archivos
-        run: ls -l
+      - name: Verificar cluster
+        run: kubectl get nodes
 
-      - name: Ejecutar Python
-        run: python3 app.py
+      - name: Deploy Kubernetes
+        run: kubectl apply -f k8s/deployment.yaml
