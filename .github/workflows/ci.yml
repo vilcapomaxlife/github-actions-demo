@@ -9,8 +9,10 @@ jobs:
 
   deploy:
 
-    runs-on: self-hosted
-
+    runs-on: 
+      - self-hosted
+      - Linux
+      - Linux
     steps:
 
       - name: Checkout
